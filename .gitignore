@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.bak*
+*.log
+.venv/
+.env
+*.mp3
+*.flac
+*.opus
+*.m4a
+*.ogg
+*.wav
