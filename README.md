@@ -31,6 +31,7 @@ Update by running the command again. Remove with `./uninstall.sh` (`--purge` als
 - **Library** with artist grouping that merges spelling variants of the same artist, plus a queue you can drag files into.
 - **Mini corner mode** (`C`): a small pinned player in the screen corner (Hyprland only).
 - Cover art from tags or folders, a Vibe mode (`F`), keyboard-first control.
+- **Appearance settings** (the *Settings* tab): accent colour (Crimson, Ember, Rose, Violet, Ice, Mint), window glass opacity, interface size, visualizer style, cover glow and a calm mode with no animations. Saved between launches in `~/.local/state/crimson/prefs.json`.
 
 ## Keys
 

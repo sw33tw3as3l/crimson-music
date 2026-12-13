@@ -107,7 +107,7 @@ EOF
   local appdir="$share/crimson"
   say "Installing to $appdir"
   mkdir -p "$appdir" "$bin" "$share/applications" "$share/icons/hicolor/scalable/apps"
-  for f in app.py hypr_ctl.py mpd_client.py names.py server.py toggle.py ui.html; do
+  for f in app.py appearance.py hypr_ctl.py mpd_client.py names.py server.py toggle.py ui.html; do
     install -m 644 "$src/crimson/$f" "$appdir/$f"
   done
   chmod 755 "$appdir/app.py" "$appdir/toggle.py"
@@ -181,7 +181,7 @@ EOF
   fi
 
   # --- 6. smoke test ---
-  if ! (cd "$appdir" && "$PY" -c 'import server, hypr_ctl, mpd_client, names' >/dev/null 2>&1); then
+  if ! (cd "$appdir" && "$PY" -c 'import server, hypr_ctl, mpd_client, names, appearance' >/dev/null 2>&1); then
     warn "Installed, but the Python modules did not import. Run: $PY $appdir/app.py  to see the error."
   fi
 

@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from mutagen import File as MutagenFile
 from mpd_client import MPDClient, MPDError, watch_mpd_events
 import names
+import appearance
 
 
 def _find_music_dir() -> Path:
@@ -287,6 +288,8 @@ class CrimsonBackend:
         self._watcher_thread: Optional[threading.Thread] = None
         self.port: int = 0
         self.on_window_action = None
+        self.on_appearance = None  # called (any thread) after the look changes
+        self.appearance = appearance.sanitize(self._load_prefs().get("appearance"))
 
         # Persisted preferences + Radio state
         self.mini_mode: bool = False
@@ -310,7 +313,7 @@ class CrimsonBackend:
         try:
             STATE_DIR.mkdir(parents=True, exist_ok=True)
             PREFS_FILE.write_text(
-                json.dumps({"radio": self.radio_enabled}, indent=2),
+                json.dumps({"radio": self.radio_enabled, "appearance": self.appearance}, indent=2),
                 encoding="utf-8",
             )
         except Exception:
@@ -951,6 +954,16 @@ class CrimsonBackend:
         elif act == "radio_next":
             self._maybe_trigger_radio(force=True)
             return {"ok": True}
+        elif act in ("appearance_get", "appearance_set", "appearance_reset"):
+            if act == "appearance_set":
+                self.appearance = appearance.sanitize(body.get("values"), self.appearance)
+            elif act == "appearance_reset":
+                self.appearance = dict(appearance.DEFAULTS)
+            if act != "appearance_get":
+                self._save_prefs()
+                if self.on_appearance:
+                    self.on_appearance()
+            return {"ok": True, "appearance": self.appearance, "palettes": appearance.public_palettes()}
         elif act == "window":
             if self.on_window_action:
                 self.on_window_action(str(body.get("cmd", "")))

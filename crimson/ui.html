@@ -5,20 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crimson</title>
 <style>
+  /* Hue-shiftable palette: every warm colour is a variable; JS rotates them for the chosen accent. */
   :root {
-    --panel-tint: rgba(12, 6, 5, 0.26);
-    --surface: rgba(255, 180, 168, 0.045);
-    --surface-hover: rgba(255, 180, 168, 0.088);
-    --surface-active: rgba(255, 59, 48, 0.14);
-    --border: rgba(255, 180, 168, 0.10);
-    --border-strong: rgba(255, 180, 168, 0.18);
-    --text: #f7ddd9;
-    --text-2: #d8b5af;
-    --text-muted: #8f726d;
-    --red: #ff3b30;
-    --red-soft: #e5646e;
-    --rose: #ffb4a8;
-    --crimson-deep: #961a0f;
+    --c-10-5-4: 10, 5, 4;
+    --c-12-6-5: 12, 6, 5;
+    --c-14-6-5: 14, 6, 5;
+    --c-14-7-6: 14, 7, 6;
+    --c-18-8-7: 18, 8, 7;
+    --c-18-9-8: 18, 9, 8;
+    --c-22-11-10: 22, 11, 10;
+    --c-24-11-10: 24, 11, 10;
+    --c-26-12-10: 26, 12, 10;
+    --c-28-11-10: 28, 11, 10;
+    --c-34-16-14: 34, 16, 14;
+    --c-42-20-18: 42, 20, 18;
+    --c-143-114-109: 143, 114, 109;
+    --c-150-26-15: 150, 26, 15;
+    --c-200-35-25: 200, 35, 25;
+    --c-216-181-175: 216, 181, 175;
+    --c-229-100-110: 229, 100, 110;
+    --c-247-221-217: 247, 221, 217;
+    --c-255-59-48: 255, 59, 48;
+    --c-255-69-58: 255, 69, 58;
+    --c-255-180-168: 255, 180, 168;
+    --c-255-227-223: 255, 227, 223;
+    --c-255-245-243: 255, 245, 243;
+  }
+
+  :root {
+    --panel-tint: rgba(var(--c-12-6-5), 0.26);
+    --surface: rgba(var(--c-255-180-168), 0.045);
+    --surface-hover: rgba(var(--c-255-180-168), 0.088);
+    --surface-active: rgba(var(--c-255-59-48), 0.14);
+    --border: rgba(var(--c-255-180-168), 0.10);
+    --border-strong: rgba(var(--c-255-180-168), 0.18);
+    --text: rgb(var(--c-247-221-217));
+    --text-2: rgb(var(--c-216-181-175));
+    --text-muted: rgb(var(--c-143-114-109));
+    --red: rgb(var(--c-255-59-48));
+    --red-soft: rgb(var(--c-229-100-110));
+    --rose: rgb(var(--c-255-180-168));
+    --crimson-deep: rgb(var(--c-150-26-15));
     --font-ui: "Inter", "Vazirmatn", system-ui, -apple-system, sans-serif;
     --font-display: "Inter Display", "Inter", "Vazirmatn", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", monospace;
@@ -61,8 +88,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 70% at 22% 35%, rgba(255, 59, 48, 0.08), transparent 70%),
-      linear-gradient(90deg, rgba(14, 7, 6, 0.14) 0%, rgba(12, 6, 5, 0.44) 50%, rgba(10, 5, 4, 0.56) 100%);
+      radial-gradient(ellipse 60% 70% at 22% 35%, rgba(var(--c-255-59-48), 0.08), transparent 70%),
+      linear-gradient(90deg, rgba(var(--c-14-7-6), 0.14) 0%, rgba(var(--c-12-6-5), 0.44) 50%, rgba(var(--c-10-5-4), 0.56) 100%);
   }
 
   /* ── Main Layout ─────────────────────────────────────────────────────── */
@@ -88,8 +115,8 @@
     border-left-color: transparent;
   }
   .shell.vibe-mode.has-vibe-lyrics .workspace {
-    background: rgba(12, 6, 5, 0.16);
-    border-left-color: rgba(255, 180, 168, 0.08);
+    background: rgba(var(--c-12-6-5), 0.16);
+    border-left-color: rgba(var(--c-255-180-168), 0.08);
   }
   .shell.vibe-mode.has-vibe-lyrics .ws-header,
   .shell.vibe-mode.has-vibe-lyrics .ws-subbar {
@@ -126,7 +153,7 @@
   }
   .viz-chip {
     border: 1px solid var(--border);
-    background: rgba(18, 9, 8, 0.55);
+    background: rgba(var(--c-18-9-8), 0.55);
     color: var(--rose);
     font-family: var(--font-mono);
     font-size: 9.5px;
@@ -138,8 +165,8 @@
     transition: all 0.16s ease;
   }
   .viz-chip:hover {
-    border-color: rgba(255, 59, 48, 0.45);
-    background: rgba(255, 59, 48, 0.16);
+    border-color: rgba(var(--c-255-59-48), 0.45);
+    background: rgba(var(--c-255-59-48), 0.16);
     color: #fff;
   }
 
@@ -174,8 +201,8 @@
     aspect-ratio: 1 / 1;
     border-radius: 16px;
     overflow: hidden;
-    background: rgba(22, 11, 10, 0.85);
-    border: 1px solid rgba(255, 180, 168, 0.16);
+    background: rgba(var(--c-22-11-10), 0.85);
+    border: 1px solid rgba(var(--c-255-180-168), 0.16);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52);
     cursor: pointer;
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -198,11 +225,11 @@
   }
   .cover-wrap:hover {
     transform: translateY(-2px);
-    border-color: rgba(255, 180, 168, 0.32);
+    border-color: rgba(var(--c-255-180-168), 0.32);
   }
   .cover-wrap.playing {
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), 0 0 36px rgba(255, 59, 48, 0.18);
-    border-color: rgba(255, 59, 48, 0.34);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56), 0 0 36px rgba(var(--c-255-59-48), 0.18);
+    border-color: rgba(var(--c-255-59-48), 0.34);
   }
   .cover-wrap img {
     width: 100%;
@@ -219,14 +246,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle at 35% 30%, #2a1412 0%, #120807 75%);
+    background: radial-gradient(circle at 35% 30%, rgb(var(--c-42-20-18)) 0%, rgb(var(--c-18-8-7)) 75%);
   }
   .cover-vibe-hint {
     position: absolute;
     bottom: 8px;
     right: 8px;
-    background: rgba(14, 7, 6, 0.74);
-    border: 1px solid rgba(255, 180, 168, 0.18);
+    background: rgba(var(--c-14-7-6), 0.74);
+    border: 1px solid rgba(var(--c-255-180-168), 0.18);
     color: var(--rose);
     font-family: var(--font-mono);
     font-size: 9.5px;
@@ -286,12 +313,12 @@
     padding: 2px 9px;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: rgba(255, 180, 168, 0.03);
+    background: rgba(var(--c-255-180-168), 0.03);
   }
   .track-tech.radio-pill {
-    border-color: rgba(255, 59, 48, 0.36);
-    color: #ffb4a8;
-    background: rgba(255, 59, 48, 0.12);
+    border-color: rgba(var(--c-255-59-48), 0.36);
+    color: rgb(var(--c-255-180-168));
+    background: rgba(var(--c-255-59-48), 0.12);
   }
   .tech-dot {
     width: 5px;
@@ -339,7 +366,7 @@
     width: 100%;
     height: 4px;
     border-radius: 999px;
-    background: rgba(255, 180, 168, 0.12);
+    background: rgba(var(--c-255-180-168), 0.12);
     overflow: visible;
     transition: height 0.14s ease;
   }
@@ -358,7 +385,7 @@
     width: 12px; height: 12px;
     border-radius: 50%;
     background: var(--rose);
-    box-shadow: 0 0 10px rgba(255, 59, 48, 0.75);
+    box-shadow: 0 0 10px rgba(var(--c-255-59-48), 0.75);
     transform: translate(-50%, -50%) scale(0.65);
     opacity: 0;
     transition: opacity 0.14s ease, transform 0.14s ease;
@@ -407,26 +434,26 @@
   .icon-btn:active { transform: scale(0.93); }
   .icon-btn.active {
     color: var(--red);
-    background: rgba(255, 59, 48, 0.13);
-    border-color: rgba(255, 59, 48, 0.30);
+    background: rgba(var(--c-255-59-48), 0.13);
+    border-color: rgba(var(--c-255-59-48), 0.30);
   }
   .play-btn {
     width: 48px;
     height: 48px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 180, 168, 0.30);
-    background: linear-gradient(145deg, #ff453a 0%, #c82319 100%);
-    color: #fff5f3;
+    border: 1px solid rgba(var(--c-255-180-168), 0.30);
+    background: linear-gradient(145deg, rgb(var(--c-255-69-58)) 0%, rgb(var(--c-200-35-25)) 100%);
+    color: rgb(var(--c-255-245-243));
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(255, 59, 48, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 24px rgba(var(--c-255-59-48), 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.15s ease;
   }
   .play-btn:hover {
     filter: brightness(1.08);
-    box-shadow: 0 10px 30px rgba(255, 59, 48, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    box-shadow: 0 10px 30px rgba(var(--c-255-59-48), 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     transform: translateY(-1px);
   }
   .play-btn:active { transform: scale(0.94); }
@@ -446,7 +473,7 @@
     flex: 1;
     height: 3px;
     border-radius: 999px;
-    background: rgba(255, 180, 168, 0.14);
+    background: rgba(var(--c-255-180-168), 0.14);
     outline: none;
     cursor: pointer;
   }
@@ -455,7 +482,7 @@
     width: 11px; height: 11px;
     border-radius: 50%;
     background: var(--rose);
-    box-shadow: 0 0 6px rgba(255, 59, 48, 0.6);
+    box-shadow: 0 0 6px rgba(var(--c-255-59-48), 0.6);
     cursor: pointer;
   }
   .vol-num {
@@ -494,7 +521,7 @@
     gap: 3px;
     padding: 3px;
     border-radius: 999px;
-    background: rgba(255, 180, 168, 0.04);
+    background: rgba(var(--c-255-180-168), 0.04);
     border: 1px solid var(--border);
   }
   .tab-btn {
@@ -514,9 +541,9 @@
   }
   .tab-btn:hover { color: var(--text); }
   .tab-btn.active {
-    background: rgba(255, 59, 48, 0.18);
-    color: #ffe3df;
-    box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.34);
+    background: rgba(var(--c-255-59-48), 0.18);
+    color: rgb(var(--c-255-227-223));
+    box-shadow: inset 0 0 0 1px rgba(var(--c-255-59-48), 0.34);
   }
   .tab-count {
     font-family: var(--font-mono);
@@ -547,12 +574,12 @@
     border-color: var(--border-strong);
   }
   .pill-btn.accent {
-    background: rgba(255, 59, 48, 0.16);
-    border-color: rgba(255, 59, 48, 0.36);
-    color: #ffe3df;
+    background: rgba(var(--c-255-59-48), 0.16);
+    border-color: rgba(var(--c-255-59-48), 0.36);
+    color: rgb(var(--c-255-227-223));
   }
   .pill-btn.accent:hover {
-    background: rgba(255, 59, 48, 0.28);
+    background: rgba(var(--c-255-59-48), 0.28);
   }
 
   .ws-subbar {
@@ -560,13 +587,13 @@
     align-items: center;
     gap: 7px;
     padding: 9px 16px;
-    border-bottom: 1px solid rgba(255, 180, 168, 0.06);
+    border-bottom: 1px solid rgba(var(--c-255-180-168), 0.06);
     flex-shrink: 0;
   }
   .search-input {
     flex: 1;
     min-width: 0;
-    background: rgba(255, 180, 168, 0.05);
+    background: rgba(var(--c-255-180-168), 0.05);
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 6.5px 13px;
@@ -578,8 +605,8 @@
   }
   .search-input::placeholder { color: var(--text-muted); }
   .search-input:focus {
-    border-color: rgba(255, 59, 48, 0.45);
-    background: rgba(255, 180, 168, 0.07);
+    border-color: rgba(var(--c-255-59-48), 0.45);
+    background: rgba(var(--c-255-180-168), 0.07);
   }
 
   .src-toggle {
@@ -587,7 +614,7 @@
     border-radius: 999px;
     border: 1px solid var(--border);
     padding: 2px;
-    background: rgba(255, 180, 168, 0.03);
+    background: rgba(var(--c-255-180-168), 0.03);
     flex-shrink: 0;
   }
   .src-opt {
@@ -603,7 +630,7 @@
   }
   .src-opt.active {
     background: var(--crimson-deep);
-    color: #ffe3df;
+    color: rgb(var(--c-255-227-223));
   }
 
   /* Scrollable list */
@@ -616,11 +643,11 @@
   .list-scroll::-webkit-scrollbar { width: 5px; }
   .list-scroll::-webkit-scrollbar-track { background: transparent; }
   .list-scroll::-webkit-scrollbar-thumb {
-    background: rgba(255, 180, 168, 0.16);
+    background: rgba(var(--c-255-180-168), 0.16);
     border-radius: 999px;
   }
   .list-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 59, 48, 0.45);
+    background: rgba(var(--c-255-59-48), 0.45);
   }
 
   .row {
@@ -637,7 +664,7 @@
   .row:hover { background: var(--surface-hover); }
   .row.active {
     background: var(--surface-active);
-    border-color: rgba(255, 59, 48, 0.28);
+    border-color: rgba(var(--c-255-59-48), 0.28);
   }
 
   .row-thumb {
@@ -646,8 +673,8 @@
     height: 40px;
     border-radius: 8px;
     overflow: hidden;
-    background: rgba(34, 16, 14, 0.85);
-    border: 1px solid rgba(255, 180, 168, 0.10);
+    background: rgba(var(--c-34-16-14), 0.85);
+    border: 1px solid rgba(var(--c-255-180-168), 0.10);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -661,7 +688,7 @@
   .row-eq {
     position: absolute;
     inset: 0;
-    background: rgba(14, 6, 5, 0.62);
+    background: rgba(var(--c-14-6-5), 0.62);
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -682,7 +709,7 @@
   .row-info { min-width: 0; }
   .artist-thumb { border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--text-2); font-weight: 600; }
   .artist-thumb img { border-radius: 50%; }
-  .artist-initial { font-size: 14px; color: rgba(255, 180, 168, 0.7); }
+  .artist-initial { font-size: 14px; color: rgba(var(--c-255-180-168), 0.7); }
   .artist-back .row-thumb { font-size: 16px; }
   .row-title {
     font-size: 13px;
@@ -711,13 +738,13 @@
     border-radius: 999px;
     border: 1px solid var(--border);
     color: var(--rose);
-    background: rgba(255, 180, 168, 0.05);
+    background: rgba(var(--c-255-180-168), 0.05);
     flex-shrink: 0;
   }
   .badge.cached {
-    border-color: rgba(255, 59, 48, 0.35);
-    color: #ffb4a8;
-    background: rgba(255, 59, 48, 0.12);
+    border-color: rgba(var(--c-255-59-48), 0.35);
+    color: rgb(var(--c-255-180-168));
+    background: rgba(var(--c-255-59-48), 0.12);
   }
 
   .row-right { display: flex; align-items: center; gap: 6px; }
@@ -727,7 +754,7 @@
   .row:hover .row-dur.hide-hover { display: none; }
   .mini-btn {
     border: 1px solid var(--border);
-    background: rgba(24, 11, 10, 0.8);
+    background: rgba(var(--c-24-11-10), 0.8);
     color: var(--text-2);
     font-size: 11px;
     height: 26px;
@@ -741,8 +768,8 @@
     transition: all 0.14s ease;
   }
   .mini-btn:hover {
-    border-color: rgba(255, 59, 48, 0.45);
-    background: rgba(255, 59, 48, 0.20);
+    border-color: rgba(var(--c-255-59-48), 0.45);
+    background: rgba(var(--c-255-59-48), 0.20);
     color: #fff;
   }
   .mini-btn.icon { width: 26px; padding: 0; }
@@ -763,7 +790,7 @@
     font-size: 16.5px;
     font-weight: 500;
     line-height: 1.5;
-    color: rgba(247, 221, 217, 0.34);
+    color: rgba(var(--c-247-221-217), 0.34);
     padding: 6px 12px;
     border-radius: 10px;
     border-left: 2px solid transparent;
@@ -775,18 +802,18 @@
     font-size: 21px;
   }
   .lyric-line:hover {
-    color: rgba(247, 221, 217, 0.72);
-    background: rgba(255, 180, 168, 0.04);
+    color: rgba(var(--c-247-221-217), 0.72);
+    background: rgba(var(--c-255-180-168), 0.04);
   }
   .lyric-line.past {
-    color: rgba(247, 221, 217, 0.22);
+    color: rgba(var(--c-247-221-217), 0.22);
   }
   .lyric-line.active {
-    color: #fff5f3;
+    color: rgb(var(--c-255-245-243));
     font-weight: 700;
     border-left-color: var(--red);
-    background: linear-gradient(90deg, rgba(255, 59, 48, 0.15) 0%, transparent 88%);
-    text-shadow: 0 0 22px rgba(255, 59, 48, 0.42);
+    background: linear-gradient(90deg, rgba(var(--c-255-59-48), 0.15) 0%, transparent 88%);
+    text-shadow: 0 0 22px rgba(var(--c-255-59-48), 0.42);
     transform: translateX(4px);
   }
   .lyric-spacer {
@@ -829,8 +856,8 @@
   #dl-bar {
     display: none;
     padding: 7px 14px;
-    border-top: 1px solid rgba(255, 59, 48, 0.25);
-    background: rgba(28, 11, 10, 0.88);
+    border-top: 1px solid rgba(var(--c-255-59-48), 0.25);
+    background: rgba(var(--c-28-11-10), 0.88);
     font-size: 11.5px;
     color: var(--rose);
     align-items: center;
@@ -841,7 +868,7 @@
   #dl-bar.show { display: flex; }
   .spinner {
     width: 13px; height: 13px;
-    border: 2px solid rgba(255, 180, 168, 0.22);
+    border: 2px solid rgba(var(--c-255-180-168), 0.22);
     border-top-color: var(--red);
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
@@ -869,8 +896,8 @@
     height: 68px;
     border-radius: 10px;
     overflow: hidden;
-    background: rgba(26, 12, 10, 0.9);
-    border: 1px solid rgba(255, 59, 48, 0.30);
+    background: rgba(var(--c-26-12-10), 0.9);
+    border: 1px solid rgba(var(--c-255-59-48), 0.30);
     flex-shrink: 0;
     cursor: pointer;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -901,7 +928,7 @@
     font-family: var(--font-display);
     font-size: 13.5px;
     font-weight: 650;
-    color: #fff5f3;
+    color: rgb(var(--c-255-245-243));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -925,7 +952,7 @@
     width: 100%;
     height: 3px;
     border-radius: 999px;
-    background: rgba(255, 180, 168, 0.16);
+    background: rgba(var(--c-255-180-168), 0.16);
     overflow: hidden;
   }
   .mini-bar-fill {
@@ -943,18 +970,42 @@
   .mini-play {
     width: 34px; height: 34px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 180, 168, 0.30);
-    background: linear-gradient(145deg, #ff453a 0%, #c82319 100%);
+    border: 1px solid rgba(var(--c-255-180-168), 0.30);
+    background: linear-gradient(145deg, rgb(var(--c-255-69-58)) 0%, rgb(var(--c-200-35-25)) 100%);
     color: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(255, 59, 48, 0.35);
+    box-shadow: 0 4px 14px rgba(var(--c-255-59-48), 0.35);
   }
   .mini-play:hover { filter: brightness(1.1); }
 
   .hidden { display: none !important; }
+
+  /* ── Settings ────────────────────────────────────────────────────────── */
+  .settings { padding: 4px 4px 22px; }
+  .set-title { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-muted); padding: 6px 2px 8px; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 2px; border-bottom: 1px solid var(--border); }
+  .set-label { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .set-label strong { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .set-label span { font-size: 11.5px; color: var(--text-muted); }
+  .swatches { display: flex; gap: 9px; flex-wrap: wrap; justify-content: flex-end; }
+  .swatch { width: 22px; height: 22px; border-radius: 50%; border: none; padding: 0; background: var(--c); cursor: pointer; opacity: 0.8; transition: transform 0.12s ease, opacity 0.12s ease; }
+  .swatch:hover { opacity: 1; transform: scale(1.1); }
+  .swatch.on { opacity: 1; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6), 0 0 0 3.5px var(--c); }
+  .seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+  .seg button { border: none; background: transparent; color: var(--text-muted); font-family: var(--font-ui); font-size: 11.5px; font-weight: 550; padding: 4px 11px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+  .seg button:hover { color: var(--text); }
+  .seg button.on { background: var(--surface-active); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-strong); }
+  .switch { width: 34px; height: 20px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); position: relative; cursor: pointer; padding: 0; transition: background 0.16s ease; }
+  .switch i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-muted); transition: transform 0.16s ease, background 0.16s ease; }
+  .switch.on { background: var(--surface-active); }
+  .switch.on i { transform: translateX(14px); background: var(--red); }
+  .set-range { width: 150px; flex: none; }
+  .set-foot { padding-top: 16px; display: flex; }
+  body.no-glow #ambient-layer { display: none; }
+  body.calm *, body.calm *::before, body.calm *::after { animation: none !important; transition: none !important; }
 </style>
 </head>
 <body>
@@ -968,9 +1019,9 @@
     <div class="mini-cover" id="mini-cover" title="Click to expand deck (C)">
       <div class="cover-fallback">
         <svg width="34" height="34" viewBox="0 0 96 96" fill="none">
-          <circle cx="48" cy="48" r="34" stroke="rgba(255,180,168,0.22)" stroke-width="3"/>
-          <circle cx="48" cy="48" r="12" stroke="#ff3b30" stroke-width="3"/>
-          <circle cx="48" cy="48" r="4" fill="#ffb4a8"/>
+          <circle cx="48" cy="48" r="34" style="stroke:rgba(var(--c-255-180-168),0.22)" stroke-width="3"/>
+          <circle cx="48" cy="48" r="12" style="stroke:rgb(var(--c-255-59-48))" stroke-width="3"/>
+          <circle cx="48" cy="48" r="4" style="fill:rgb(var(--c-255-180-168))"/>
         </svg>
       </div>
       <img id="mini-cover-img" alt="">
@@ -1021,11 +1072,11 @@
           <div class="cover-wrap" id="cover-wrap" title="Click for Vibe Mode">
             <div class="cover-fallback" id="cover-fallback">
               <svg width="88" height="88" viewBox="0 0 96 96" fill="none">
-                <circle cx="48" cy="48" r="38" stroke="rgba(255,180,168,0.18)" stroke-width="2"/>
-                <circle cx="48" cy="48" r="27" stroke="rgba(255,180,168,0.10)" stroke-width="1.2"/>
-                <circle cx="48" cy="48" r="14" stroke="rgba(255,59,48,0.55)" stroke-width="2"/>
-                <circle cx="48" cy="48" r="4" fill="#ff3b30"/>
-                <line x1="24" y1="72" x2="72" y2="24" stroke="#ff3b30" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+                <circle cx="48" cy="48" r="38" style="stroke:rgba(var(--c-255-180-168),0.18)" stroke-width="2"/>
+                <circle cx="48" cy="48" r="27" style="stroke:rgba(var(--c-255-180-168),0.10)" stroke-width="1.2"/>
+                <circle cx="48" cy="48" r="14" style="stroke:rgba(var(--c-255-59-48),0.55)" stroke-width="2"/>
+                <circle cx="48" cy="48" r="4" style="fill:rgb(var(--c-255-59-48))"/>
+                <line x1="24" y1="72" x2="72" y2="24" style="stroke:rgb(var(--c-255-59-48))" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
               </svg>
             </div>
             <img id="cover-img" alt="">
@@ -1127,6 +1178,7 @@
           <button class="tab-btn" data-tab="library">Library <span class="tab-count" id="cnt-lib">0</span></button>
           <button class="tab-btn" data-tab="lyrics">Lyrics</button>
           <button class="tab-btn" data-tab="stream">Stream</button>
+          <button class="tab-btn" data-tab="settings">Settings</button>
         </div>
       </div>
 
@@ -1187,10 +1239,120 @@
   const VIZ_MODES = ["bars", "ring", "wave"];
   const VIZ_LABELS = { bars: "BARS", ring: "RING", wave: "WAVE" };
 
+  // ── Appearance (accent, glass, size, visualizer, glow, calm) ────────────
+  // Every warm colour is a CSS variable (--c-R-G-B) holding the original crimson value; an accent is a hue
+  // shift applied to all of them here and to the native window frame in appearance.py.
+  const LOOK_DEFAULTS = { accent: "crimson", glass: 0.74, scale: 1, viz: "bars", glow: true, calm: false };
+  const WARM = [[10, 5, 4], [12, 6, 5], [14, 6, 5], [14, 7, 6], [18, 8, 7], [18, 9, 8], [22, 11, 10], [24, 11, 10], [26, 12, 10], [28, 11, 10], [34, 16, 14], [42, 20, 18], [143, 114, 109], [150, 26, 15], [200, 35, 25], [216, 181, 175], [229, 100, 110], [247, 221, 217], [255, 59, 48], [255, 69, 58], [255, 180, 168], [255, 227, 223], [255, 245, 243]];
+  let look = { ...LOOK_DEFAULTS };
+  let PALETTES = null;
+  let HUE = 0;
+
+  function rotBy(r, g, b, shift) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    let h = 0, s = 0;
+    if (mx !== mn) {
+      const d = mx - mn;
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h /= 6;
+    }
+    h = (((h + shift / 360) % 1) + 1) % 1;
+    if (s === 0) return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    return [Math.round(f(h + 1 / 3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1 / 3) * 255)];
+  }
+  // Colour helper for canvas drawing: P(r,g,b[,a]) = that original colour under the current accent.
+  function P(r, g, b, a) {
+    const c = rotBy(r, g, b, HUE);
+    return a === undefined ? `rgb(${c[0]}, ${c[1]}, ${c[2]})` : `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+  }
+  function volFill(v) {
+    return `linear-gradient(90deg, ${P(255,59,48)} ${v}%, ${P(255,180,168,0.14)} ${v}%)`;
+  }
+  function applyLook() {
+    const root = document.documentElement;
+    const pal = PALETTES && PALETTES[look.accent];
+    HUE = pal ? pal.shift : 0;
+    for (const [r, g, b] of WARM) {
+      const c = rotBy(r, g, b, HUE);
+      root.style.setProperty(`--c-${r}-${g}-${b}`, `${c[0]}, ${c[1]}, ${c[2]}`);
+    }
+    root.style.zoom = look.scale === 1 ? "" : String(look.scale);
+    document.body.classList.toggle("no-glow", !look.glow);
+    document.body.classList.toggle("calm", !!look.calm);
+    if (VIZ_MODES.includes(look.viz) && look.viz !== vizMode) { vizMode = look.viz; applyVizMode(); }
+    const vs = $("vol-slider");
+    if (vs) vs.style.background = volFill(vs.value);
+    setTimeout(resizeAllCanvases, 150);
+  }
+  let lookTimer = null;
+  function setLook(values, rerender = true) {
+    look = { ...look, ...values };
+    applyLook();
+    clearTimeout(lookTimer);
+    lookTimer = setTimeout(() => apiAction({ action: "appearance_set", values: look }), 120);
+    if (rerender && activeTab === "settings") renderList();
+  }
+  async function loadLook() {
+    try {
+      const r = await fetch("/api/action", { method: "POST", headers: authHeaders, body: JSON.stringify({ action: "appearance_get" }) });
+      const j = await r.json();
+      if (j && j.palettes) {
+        PALETTES = j.palettes;
+        look = { ...LOOK_DEFAULTS, ...j.appearance };
+        applyLook();
+        if (activeTab === "settings") renderList();
+      }
+    } catch (_) {}
+  }
+  function renderSettings(box) {
+    if (!PALETTES) { box.innerHTML = `<div class="empty-state"><div class="spinner" style="width:22px;height:22px;"></div></div>`; return; }
+    const swatches = Object.entries(PALETTES).map(([k, p]) => {
+      const c = rotBy(255, 59, 48, p.shift);
+      return `<button class="swatch${look.accent === k ? " on" : ""}" data-accent="${k}" title="${p.name}" aria-label="${p.name}" style="--c: rgb(${c[0]}, ${c[1]}, ${c[2]})"></button>`;
+    }).join("");
+    const seg = (name, opts, cur) => `<div class="seg" data-seg="${name}">` + opts.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? "on" : ""}">${l}</button>`).join("") + `</div>`;
+    const sw = (name, on) => `<button class="switch${on ? " on" : ""}" data-sw="${name}" role="switch" aria-checked="${on}"><i></i></button>`;
+    const gl = Math.round(look.glass * 100);
+    box.innerHTML = `
+      <div class="settings">
+        <div class="set-title">Appearance</div>
+        <div class="set-row"><div class="set-label"><strong>Accent</strong><span>${PALETTES[look.accent] ? PALETTES[look.accent].name : ""}</span></div><div class="swatches">${swatches}</div></div>
+        <div class="set-row"><div class="set-label"><strong>Window glass</strong><span id="glass-val">${gl}% opaque</span></div><input id="set-glass" class="vol-slider set-range" type="range" min="30" max="100" value="${gl}"></div>
+        <div class="set-row"><div class="set-label"><strong>Interface size</strong><span>Scales the whole player</span></div>${seg("scale", [[0.9, "90%"], [1, "100%"], [1.1, "110%"], [1.2, "120%"]], look.scale)}</div>
+        <div class="set-row"><div class="set-label"><strong>Visualizer</strong><span>Also the V key</span></div>${seg("viz", [["bars", "Bars"], ["ring", "Ring"], ["wave", "Wave"]], look.viz)}</div>
+        <div class="set-row"><div class="set-label"><strong>Cover glow</strong><span>Blurred cover behind the player</span></div>${sw("glow", look.glow)}</div>
+        <div class="set-row"><div class="set-label"><strong>Calm mode</strong><span>No animations or transitions</span></div>${sw("calm", look.calm)}</div>
+        <div class="set-foot"><button class="pill-btn" id="set-reset">Reset appearance</button></div>
+      </div>`;
+    box.querySelectorAll(".swatch").forEach((b) => { b.onclick = () => setLook({ accent: b.dataset.accent }); });
+    box.querySelectorAll(".seg").forEach((s) => {
+      s.querySelectorAll("button").forEach((b) => {
+        b.onclick = () => {
+          const name = s.dataset.seg;
+          setLook({ [name]: name === "scale" ? parseFloat(b.dataset.v) : b.dataset.v });
+        };
+      });
+    });
+    box.querySelectorAll(".switch").forEach((b) => { b.onclick = () => setLook({ [b.dataset.sw]: !look[b.dataset.sw] }); });
+    const slider = $("set-glass");
+    const fill = () => { slider.style.background = `linear-gradient(90deg, ${P(255,59,48)} ${(slider.value - 30) / 0.7}%, ${P(255,180,168,0.14)} ${(slider.value - 30) / 0.7}%)`; };
+    fill();
+    slider.oninput = () => {
+      $("glass-val").textContent = `${slider.value}% opaque`;
+      fill();
+      setLook({ glass: slider.value / 100 }, false);
+    };
+    $("set-reset").onclick = () => setLook({ ...LOOK_DEFAULTS });
+  }
+
   let activeTab = "queue";
   let prevTabBeforeVibe = "queue";
   let streamSrc = "yt";
-  let vizMode = VIZ_MODES.includes(localStorage.getItem("crimson_viz")) ? localStorage.getItem("crimson_viz") : "bars";
+  let vizMode = "bars"; // restored from the saved appearance settings
   let appState = { status: { state: "stop", volume: 100, elapsed: 0, duration: 0 }, current: null, queue: [], downloads: [], radio: false, radio_status: "", mini_mode: false };
   let libraryTracks = [];
   let libMode = localStorage.getItem("crimson_libmode") === "artists" ? "artists" : "songs";
@@ -1341,13 +1503,13 @@
     $("btn-viz").textContent = VIZ_LABELS[vizMode];
     $("cover-stage").classList.toggle("ring-active", vizMode === "ring");
     $("viz-box").classList.toggle("compact-ring", vizMode === "ring");
-    localStorage.setItem("crimson_viz", vizMode);
     setTimeout(resizeAllCanvases, 300);
   }
   function cycleVizMode() {
     const i = VIZ_MODES.indexOf(vizMode);
     vizMode = VIZ_MODES[(i + 1) % VIZ_MODES.length];
     applyVizMode();
+    setLook({ viz: vizMode });
   }
 
   // ── Stage & Mini Mode Sync ──────────────────────────────────────────────
@@ -1436,7 +1598,7 @@
     const vol = typeof st.volume === "number" && st.volume >= 0 ? st.volume : 100;
     $("vol-slider").value = String(vol);
     $("vol-num").textContent = `${vol}%`;
-    $("vol-slider").style.background = `linear-gradient(90deg, #ff3b30 ${vol}%, rgba(255,180,168,0.14) ${vol}%)`;
+    $("vol-slider").style.background = `linear-gradient(90deg, ${P(255,59,48)} ${vol}%, ${P(255,180,168,0.14)} ${vol}%)`;
 
     $("cnt-queue").textContent = String((appState.queue || []).length);
     updateDownloadBar();
@@ -1531,7 +1693,7 @@
   }
 
   function noteIconSvg() {
-    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,180,168,0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`;
+    return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke:rgba(var(--c-255-180-168),0.4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`;
   }
 
   function renderSubbars() {
@@ -1550,6 +1712,8 @@
     const st = appState.status || {};
     const curId = st.songid;
     const isPlaying = st.state === "play";
+
+    if (activeTab === "settings") { renderSettings(box); return; }
 
     if (activeTab === "queue") {
       const q = appState.queue || [];
@@ -1873,7 +2037,7 @@
   $("vol-slider").oninput = (e) => {
     const v = Number(e.target.value);
     $("vol-num").textContent = `${v}%`;
-    $("vol-slider").style.background = `linear-gradient(90deg, #ff3b30 ${v}%, rgba(255,180,168,0.14) ${v}%)`;
+    $("vol-slider").style.background = `linear-gradient(90deg, ${P(255,59,48)} ${v}%, ${P(255,180,168,0.14)} ${v}%)`;
     apiAction({ action: "volume", val: v });
   };
 
@@ -2058,7 +2222,7 @@
       for (let i = 0; i < count; i++) {
         const v = smoothBars[Math.floor((i * BARS) / count)];
         const h = isPlaying ? Math.max(2, v * (mh - 3)) : 2;
-        miniCtx.fillStyle = isPlaying ? "rgba(255, 59, 48, 0.90)" : "rgba(255, 180, 168, 0.25)";
+        miniCtx.fillStyle = isPlaying ? P(255,59,48,0.90) : P(255,180,168,0.25);
         miniCtx.fillRect(3 + i * (bw + gap), mh - h - 1, bw, h);
       }
       requestAnimationFrame(drawAllVisualizers);
@@ -2075,20 +2239,20 @@
       const gap = 3;
       const barW = Math.max(2, (vw - gap * (BARS - 1)) / BARS);
 
-      vizCtx.fillStyle = "rgba(255, 180, 168, 0.10)";
+      vizCtx.fillStyle = P(255,180,168,0.10);
       vizCtx.fillRect(0, baseY, vw, 1);
 
       const grad = vizCtx.createLinearGradient(0, baseY, 0, 4);
-      grad.addColorStop(0.0, "#6e150e");
-      grad.addColorStop(0.42, "#c82319");
-      grad.addColorStop(0.78, "#ff3b30");
-      grad.addColorStop(1.0, "#ffb4a8");
+      grad.addColorStop(0.0, P(110,21,14));
+      grad.addColorStop(0.42, P(200,35,25));
+      grad.addColorStop(0.78, P(255,59,48));
+      grad.addColorStop(1.0, P(255,180,168));
 
       for (let i = 0; i < BARS; i++) {
         const x = i * (barW + gap);
         const idle = isPlaying ? 2 : (1.5 + Math.sin(t + i * 0.28) * 0.8);
         const h = Math.max(idle, smoothBars[i] * maxH);
-        vizCtx.fillStyle = isPlaying && smoothBars[i] > 0.01 ? grad : "rgba(255, 180, 168, 0.16)";
+        vizCtx.fillStyle = isPlaying && smoothBars[i] > 0.01 ? grad : P(255,180,168,0.16);
         const r = Math.min(2.2, barW * 0.45);
         vizCtx.beginPath();
         vizCtx.roundRect(x, baseY - h, barW, h, [r, r, 0, 0]);
@@ -2096,12 +2260,12 @@
 
         if (isPlaying && peakBars[i] > 0.06) {
           const py = baseY - peakBars[i] * maxH - 3.5;
-          vizCtx.fillStyle = "rgba(255, 180, 168, 0.85)";
+          vizCtx.fillStyle = P(255,180,168,0.85);
           vizCtx.fillRect(x, Math.max(1, py), barW, 1.8);
         }
         if (isPlaying && smoothBars[i] > 0.02) {
           const rh = Math.min(reflH, h * 0.26);
-          vizCtx.fillStyle = "rgba(255, 59, 48, 0.16)";
+          vizCtx.fillStyle = P(255,59,48,0.16);
           vizCtx.fillRect(x, baseY + 1.5, barW, rh);
         }
       }
@@ -2119,9 +2283,9 @@
 
       // Soft crimson glow fill under ribbon
       const fillGrad = vizCtx.createLinearGradient(0, midY - amp, 0, vh);
-      fillGrad.addColorStop(0, "rgba(255, 59, 48, 0.32)");
-      fillGrad.addColorStop(0.6, "rgba(150, 26, 15, 0.12)");
-      fillGrad.addColorStop(1, "rgba(150, 26, 15, 0.0)");
+      fillGrad.addColorStop(0, P(255,59,48,0.32));
+      fillGrad.addColorStop(0.6, P(150,26,15,0.12));
+      fillGrad.addColorStop(1, P(150,26,15,0.0));
 
       // Upper smooth envelope curve
       vizCtx.beginPath();
@@ -2152,7 +2316,7 @@
         if (i === 0) vizCtx.moveTo(x, y);
         else vizCtx.lineTo(x, y);
       }
-      vizCtx.strokeStyle = "rgba(255, 59, 48, 0.30)";
+      vizCtx.strokeStyle = P(255,59,48,0.30);
       vizCtx.lineWidth = 1.4;
       vizCtx.stroke();
 
@@ -2170,22 +2334,22 @@
           vizCtx.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
         }
       }
-      vizCtx.strokeStyle = isPlaying ? "#ff3b30" : "rgba(255, 180, 168, 0.35)";
+      vizCtx.strokeStyle = isPlaying ? P(255,59,48) : P(255,180,168,0.35);
       vizCtx.lineWidth = 2.2;
-      vizCtx.shadowColor = "rgba(255, 59, 48, 0.75)";
+      vizCtx.shadowColor = P(255,59,48,0.75);
       vizCtx.shadowBlur = isPlaying ? 12 : 0;
       vizCtx.stroke();
       vizCtx.shadowBlur = 0;
     } else if (vizMode === "ring") {
       // Minimal flat heartbeat line below
       const midY = vh * 0.5;
-      vizCtx.fillStyle = "rgba(255, 180, 168, 0.14)";
+      vizCtx.fillStyle = P(255,180,168,0.14);
       vizCtx.fillRect(vw * 0.18, midY, vw * 0.64, 1);
       if (isPlaying) {
         const pulseW = vw * (0.14 + bass * 0.50);
         const g = vizCtx.createLinearGradient(vw / 2 - pulseW / 2, 0, vw / 2 + pulseW / 2, 0);
         g.addColorStop(0, "transparent");
-        g.addColorStop(0.5, "#ff3b30");
+        g.addColorStop(0.5, P(255,59,48));
         g.addColorStop(1, "transparent");
         vizCtx.fillStyle = g;
         vizCtx.fillRect(vw / 2 - pulseW / 2, midY - 1, pulseW, 2.5);
@@ -2202,9 +2366,9 @@
       // Subtle glowing halo ring
       ringCtx.beginPath();
       ringCtx.arc(cx, cy, baseR + 2 + bass * 4, 0, Math.PI * 2);
-      ringCtx.strokeStyle = isPlaying ? `rgba(255, 59, 48, ${0.28 + bass * 0.45})` : "rgba(255, 180, 168, 0.16)";
+      ringCtx.strokeStyle = isPlaying ? `${P(255,59,48,0.28 + bass * 0.45)}` : P(255,180,168,0.16);
       ringCtx.lineWidth = 2;
-      ringCtx.shadowColor = "rgba(255, 59, 48, 0.65)";
+      ringCtx.shadowColor = P(255,59,48,0.65);
       ringCtx.shadowBlur = isPlaying ? 14 : 0;
       ringCtx.stroke();
       ringCtx.shadowBlur = 0;
@@ -2221,7 +2385,7 @@
         ringCtx.beginPath();
         ringCtx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
         ringCtx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
-        ringCtx.strokeStyle = val > 0.65 ? "#ffb4a8" : (val > 0.25 ? "#ff3b30" : "rgba(229, 100, 110, 0.55)");
+        ringCtx.strokeStyle = val > 0.65 ? P(255,180,168) : (val > 0.25 ? P(255,59,48) : P(229,100,110,0.55));
         ringCtx.lineWidth = 2.6;
         ringCtx.lineCap = "round";
         ringCtx.stroke();
@@ -2277,6 +2441,7 @@
   }
 
   // Boot
+  loadLook();
   loadLibrary();
   connectStateSSE();
   connectCavaSSE();

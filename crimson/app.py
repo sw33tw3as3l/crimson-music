@@ -16,6 +16,7 @@ gi.require_version("WebKit", "6.0")
 from gi.repository import Gdk, Gio, GLib, Gtk, WebKit
 
 from hypr_ctl import FULL_H, FULL_W, MINI_H, MINI_W, enter_mini_corner, exit_mini_corner
+import appearance
 from server import CrimsonBackend
 
 
@@ -119,8 +120,21 @@ class CrimsonApp(Gtk.Application):
                 display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
             )
         self.backend = CrimsonBackend()
+        self._look_provider = Gtk.CssProvider()
+        if display:
+            Gtk.StyleContext.add_provider_for_display(
+                display, self._look_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1
+            )
+        self.backend.on_appearance = lambda: GLib.idle_add(self._apply_look)
+        self._apply_look()
         self.backend.on_window_action = self._on_window_action_threadsafe
         self.backend.start()
+
+    def _apply_look(self):
+        """Apply accent + glass from the appearance settings to the native window frame."""
+        a = self.backend.appearance if self.backend else appearance.DEFAULTS
+        self._look_provider.load_from_data(appearance.gtk_css(a["accent"], a["glass"]).encode("utf-8"))
+        return False
 
     def do_shutdown(self):
         if self.backend:
